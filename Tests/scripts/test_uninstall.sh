@@ -42,6 +42,7 @@ plant_themes() {
     echo "{}" > "$themes/Chrome/manifest.json"
     echo "png" > "$themes/Chrome/images/theme_frame.png"
     echo "png" > "$themes/Chrome/images/theme_frame_inactive.png"
+    echo "pak" > "$themes/Chrome/Cached Theme.pak"   # Chrome writes it there once the theme is loaded
     echo "plist" > "$themes/Retro98 Prompt.terminal"
     : > "$1/font-installed"
     cp "$ROOT/Resources/Fonts/$FONT_FILE" "$fonts/$FONT_FILE"
@@ -100,6 +101,7 @@ run_shell_case() {
     echo "aiff" > "$sounds/Retro98.aiff"
     echo "<plist/>" > "$support/choices.plist"
     echo "png" > "$support/wallpaper-picture-1.png"
+    echo "[]" > "$support/trash-origins.json"   # the Explorer's note of where trashed items came from
     echo "finder" > "$apps/.DS_Store"   # Finder leaves one after the installer shows the folder
     echo "<plist/>" > "$support/backup.plist"
     echo "<plist/>" > "$agents/$LABEL.plist"
@@ -147,13 +149,15 @@ run_shell_case() {
     if [[ "$expected_app" == "absent" ]] && ! grep -qx "lsregister -u $apps/Retro98 Control Panel.app" "$calls"; then
         problems+=" control-panel-not-unregistered"
     fi
-    for file in "$sounds/Retro98.aiff" "$support/choices.plist" "$support/wallpaper-picture-1.png"; do
+    for file in "$sounds/Retro98.aiff" "$support/choices.plist" "$support/wallpaper-picture-1.png" \
+        "$support/trash-origins.json"; do
         local file_state="absent"
         [[ -e "$file" ]] && file_state="present"
         [[ "$file_state" == "$expected_app" ]] || problems+=" $(basename "$file")=$file_state"
     done
     if [[ "$expected_app" == "absent" && -d "$apps" ]]; then problems+=" apps-folder-left"; fi
-    for file in "$support/Themes/Chrome/manifest.json" "$support/Themes/Retro98 Prompt.terminal" "$fonts/$FONT_FILE" \
+    for file in "$support/Themes/Chrome/manifest.json" "$support/Themes/Chrome/Cached Theme.pak" \
+        "$support/Themes/Retro98 Prompt.terminal" "$fonts/$FONT_FILE" \
         "$packages/Retro98/Retro98.sublime-theme" "$packages/Retro98/Retro98.sublime-color-scheme"; do
         local theme_state="absent"
         [[ -e "$file" ]] && theme_state="present"

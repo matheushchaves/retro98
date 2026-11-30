@@ -144,7 +144,8 @@ install_themes() {
     return 0
 }
 
-# Removes what install_themes put, file by file: the theme files, the Sublime Text package's two files, and
+# Removes what install_themes put, file by file: the theme files (plus the cache Chrome writes next to them
+# once the theme is loaded), the Sublime Text package's two files, and
 # the font when the marker says Retro98 installed it and the file is still Retro98's (a font the person put
 # in its place stays). Each part is looked for on its own, so a deleted themes folder orphans nothing.
 # Folders go only if they end up empty, so anything the person added stays. Returns 0 when there was
@@ -161,7 +162,7 @@ remove_themes() {
     if [[ -d "$THEMES_DIR" ]]; then
         found=0
         rm -f "$THEMES_DIR/Retro98 Prompt.terminal" "$THEMES_DIR/.DS_Store" "$THEMES_DIR/Chrome/manifest.json" \
-            "$THEMES_DIR/Chrome/.DS_Store" "$THEMES_DIR/Chrome/images/theme_frame.png" \
+            "$THEMES_DIR/Chrome/.DS_Store" "$THEMES_DIR/Chrome/Cached Theme.pak" "$THEMES_DIR/Chrome/images/theme_frame.png" \
             "$THEMES_DIR/Chrome/images/theme_frame_inactive.png"
         rmdir "$THEMES_DIR/Chrome/images" "$THEMES_DIR/Chrome" "$THEMES_DIR" 2> /dev/null || true
     fi
